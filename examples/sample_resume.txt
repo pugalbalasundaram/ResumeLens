@@ -1,0 +1,25 @@
+Pugal Balasundaram — AI/ML Engineer
+Summary: AI engineer building LLM and RAG applications with Python, NLP and FastAPI.
+
+Skills: Python, Machine Learning, NLP, LLMs, RAG, LangChain, Hugging Face,
+PyTorch, scikit-learn, FastAPI, REST APIs, PostgreSQL, Docker, Git, Linux
+
+Experience:
+AI Engineer Intern — built a RAG chatbot over 10k documents, reduced answer
+latency by 40% and improved retrieval accuracy to 92%. Deployed FastAPI
+services with Docker and automated evaluation pipelines in Python.
+
+Projects:
+- DocuMind: retrieval augmented generation over PDFs using embeddings and
+  FAISS vector database, shipped with a Streamlit UI for 500+ users.
+- Sentiment classifier for Tamil-English text using NLP preprocessing.
+
+Education: B.Tech Information Technology, SRM Valliammai Engineering College.
+Certifications: Deep Learning specialization.
+
+Additional work: prompt engineering for support automation, transformer-based
+text classification with Hugging Face, unit testing with pytest, and Agile
+sprint delivery with GitHub Actions. Built data analysis dashboards with
+pandas and NumPy, wrote SQL queries over PostgreSQL, and documented APIs for
+frontend teams. Interested in MLOps, model deployment and scalable LLM
+systems that solve real user problems in production environments every day.

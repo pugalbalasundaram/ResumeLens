@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResumeLens — ATS Resume Analyzer</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+ main{max-width:1000px;margin:auto;padding:24px}
+ h1{margin-bottom:4px}.sub{color:#94a3b8;margin-top:0}
+ .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ @media(max-width:700px){.grid{grid-template-columns:1fr}}
+ textarea{width:100%;height:260px;box-sizing:border-box;background:#1e293b;color:#e2e8f0;
+  border:1px solid #334155;border-radius:10px;padding:12px}
+ button{background:#38bdf8;color:#082f49;border:0;border-radius:8px;padding:12px 22px;
+  font-weight:700;cursor:pointer;margin:16px 8px 16px 0}
+ button.ghost{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+ .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px;margin-top:16px}
+ .score{font-size:52px;font-weight:800;color:#38bdf8}
+ .chip{display:inline-block;padding:3px 10px;border-radius:999px;margin:3px;font-size:13px}
+ .ok{background:#14532d}.miss{background:#7f1d1d}
+</style></head><body><main>
+<h1>🔎 ResumeLens</h1>
+<p class="sub">Paste your resume and a job description — get an ATS-style match score, matched/missing skills and fixes.</p>
+<div class="grid">
+ <div><label><b>Resume</b></label><textarea id="resume" placeholder="Paste resume text…"></textarea></div>
+ <div><label><b>Job description</b></label><textarea id="jd" placeholder="Paste job description…"></textarea></div>
+</div>
+<button onclick="analyze()">Analyze</button>
+<button class="ghost" onclick="loadSample()">Load sample</button>
+<div id="out"></div>
+<script>
+async function loadSample(){
+  const d=await (await fetch('/api/sample')).json();
+  resume.value=d.resume; jd.value=d.job_description; analyze();
+}
+async function analyze(){
+  const out=document.getElementById('out'); out.innerHTML='<p>Analyzing…</p>';
+  const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({resume:resume.value,job_description:jd.value})});
+  const d=await r.json();
+  if(!r.ok){out.innerHTML='<div class="card">⚠️ '+d.error+'</div>';return;}
+  const chips=(a,c)=>a.map(s=>`<span class="chip ${c}">${s}</span>`).join('')||'—';
+  out.innerHTML=`<div class="card"><div class="score">${d.overall_score}/100</div>
+   <b>${d.grade}</b> · Skills ${d.skill_score} · Keywords ${d.keyword_score} · Quality ${d.quality_score}
+   <h3>✅ Matched skills</h3>${chips(d.matched_skills,'ok')}
+   <h3>❌ Missing skills</h3>${chips(d.missing_skills,'miss')}
+   <h3>💡 Suggestions</h3><ul>${d.suggestions.map(s=>`<li>${s}</li>`).join('')}</ul></div>`;
+}
+</script></main></body></html>

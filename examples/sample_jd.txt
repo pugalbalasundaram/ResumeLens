@@ -1,0 +1,13 @@
+AI/ML Engineer — Startup, Chennai / Bangalore (onsite)
+
+We are hiring an AI/ML Engineer to build LLM-powered products. You will
+design RAG pipelines, fine-tune open models and ship production APIs.
+
+Requirements:
+- Strong Python and machine learning fundamentals (scikit-learn, PyTorch)
+- Hands-on NLP, transformers, LLMs, prompt engineering and embeddings
+- Experience with LangChain, vector databases (FAISS/Pinecone) and RAG
+- FastAPI / REST APIs, Docker, PostgreSQL, Git and CI/CD
+- Nice to have: Kubernetes, AWS, MLOps, model deployment, React
+
+You will own features end to end, run A/B testing, and work in an Agile team.
